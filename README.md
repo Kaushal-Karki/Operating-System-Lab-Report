@@ -100,7 +100,30 @@ Memory partitioning allocates available memory to processes.
 10. Display the allocation.
 11. Stop.
 
-### 2.2 Best Fit
+### 2.2 Next Fit
+
+**Algorithm:**
+
+Steps
+Start.
+Read the number and sizes of memory blocks.
+Read the number and sizes of processes.
+Initialize the allocation array with -1.
+Set last_position = 0.
+For each process:
+Start searching from last_position.
+Check whether the current memory block has enough space.
+If the block is large enough:
+Allocate the process to that block.
+Reduce the block's available memory by the process size.
+Update last_position to the allocated block.
+If the block is not large enough, move to the next block.
+Continue searching circularly until all blocks have been checked.
+If no suitable block is found, mark the process as Not Allocated.
+Display the allocation result.
+Stop.
+
+### 2.3 Best Fit
 
 **Algorithm:**
 
